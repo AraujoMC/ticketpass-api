@@ -1,4 +1,4 @@
-# Sobe a base de dados e o Redis no teu computador:
+# Sobe o PostgreSQL 16 e o Redis 7 em desenvolvimento local:
 #   docker compose up -d
 # Para desligar:
 #   docker compose down
@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: ticketpass
       POSTGRES_USER: ticketpass
-      POSTGRES_PASSWORD: ticketpass   # só para desenvolvimento local
+      POSTGRES_PASSWORD: ticketpass # apenas para ambiente local
     ports:
       - "5432:5432"
     volumes:

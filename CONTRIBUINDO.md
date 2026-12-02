@@ -1,43 +1,46 @@
-# Como trabalhamos em equipa
+# Como trabalhamos em equipa (TicketPass API)
 
-## Branches
+## Fluxo de branches
 
 | Branch | Dono | Para quê |
 |---|---|---|
-| `main` | todos | Só código que funciona. Ninguém trabalha directamente aqui. |
-| `catalogo` | Araújo | Eventos/viagens e relatórios |
-| `emissao` | Lesliana | Bilhetes, token e QR Code |
-| `validacao` | Vassa | Validação, Redis e histórico |
+| `main` | todos | Código estável e testado. Ninguém faz commit directo aqui. |
+| `feature/<modulo>-<tarefa>` | qualquer membro | Novas funcionalidades (ex.: `feature/evento-crud`, `feature/validacao-fluxo`). |
 
-## Comandos do dia a dia
+## Passo a passo no Git
 
 ```bash
-# 1. Antes de começar, trazer as novidades do main
+# 1. Actualizar a branch principal antes de começar
 git checkout main
 git pull
 
-# 2. Ir para a tua branch e juntar as novidades
-git checkout emissao          # (a tua branch)
-git merge main
+# 2. Criar uma branch curta para a tua tarefa
+git checkout -b feature/evento-crud
 
-# 3. Trabalhar... e depois guardar
+# 3. Trabalhar, correr os testes e fazer commits pequenos
+./mvnw test
 git add .
-git commit -m "Emissão: criar endpoint para emitir bilhete"
-git push origin emissao
+git commit -m "Evento: adicionar validação de destino para viagens"
+git push -u origin feature/evento-crud
 ```
 
-## Juntar ao main (Pull Request)
+## Pull Request e revisão cruzada
 
-1. No GitHub, abrir um **Pull Request** da tua branch para o `main`
-2. Outra pessoa da equipa **revê o código** e aprova
-3. Só depois se faz o merge
+1. Abrir um **Pull Request** de `feature/...` para `main`.
+2. Garantir que todos os testes passam (`./mvnw test`).
+3. Pelo menos **outra pessoa da equipa** revê e aprova antes do merge.
 
-## Mensagens de commit
+## Formato das mensagens de commit
 
-Curtas, no presente, começando pelo módulo: `Validação: rejeitar bilhete já utilizado`.
+Usar mensagens curtas, no presente, começando pelo módulo:
 
-## Regras
+- `Evento: validar data futura na criação`
+- `Bilhete: implementar emissão com controlo de stock`
+- `Token: gerar JWT HS256 e QR Code PNG`
+- `Validação: registar todas as tentativas no histórico`
 
-- Nunca enviar senhas, chaves ou ficheiros `.env` para o GitHub
-- Documentar o teu módulo à medida que o fazes
-- Bloqueado? Avisa logo no grupo
+## Regras importantes
+
+- Nunca enviar senhas, chaves JWT ou ficheiros `.env` para o GitHub.
+- Nunca editar uma migração Flyway já integrada na `main` (criar sempre uma nova `V__`).
+- Se um contrato (DTO, enum, endpoint) mudar, avisar a equipa no mesmo dia.

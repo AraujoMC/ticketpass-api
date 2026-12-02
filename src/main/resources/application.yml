@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ticketpass-api
+
+  # Ligação à base de dados PostgreSQL (configurável por variáveis de ambiente)
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ticketpass}
+    username: ${DB_USERNAME:ticketpass}
+    password: ${DB_PASSWORD:ticketpass}
+
+  # O Hibernate apenas valida as tabelas porque quem as cria é o Flyway
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: true
+
+  # Migrações versionadas da base de dados (src/main/resources/db/migration)
+  flyway:
+    enabled: true
+
+  # Ligação ao Redis (usada a partir da Fase 4 para lock e cache)
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Configurações próprias do TicketPass
+ticketpass:
+  token:
+    # Chave lida por variável de ambiente; o valor após ':' serve só para arranque local
+    secret: ${TICKETPASS_TOKEN_SECRET:chave-secreta-local-ticketpass-com-pelo-menos-32-bytes}
+    # Margem de expiração do JWT após a data/hora do evento
+    margem-expiracao-horas: 6
+  validacao:
+    # Janela de validação permitida em torno da data/hora do evento
+    janela-antes-horas: 2
+    janela-depois-horas: 6
+
+# Caminho amigável do Swagger UI (/swagger-ui.html)
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

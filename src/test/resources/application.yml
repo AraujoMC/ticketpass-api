@@ -1,0 +1,24 @@
+spring:
+  # Em testes automatizados usamos H2 em modo PostgreSQL para não depender do Docker
+  datasource:
+    url: jdbc:h2:mem:ticketpass;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+
+  flyway:
+    enabled: true
+
+ticketpass:
+  token:
+    secret: chave-secreta-de-teste-ticketpass-com-pelo-menos-32-bytes
+    margem-expiracao-horas: 6
+  validacao:
+    janela-antes-horas: 2
+    janela-depois-horas: 6
