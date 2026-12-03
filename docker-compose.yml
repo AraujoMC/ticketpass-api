@@ -1,6 +1,6 @@
-# Sobe o PostgreSQL 16 e o Redis 7 em desenvolvimento local:
+# Start PostgreSQL 16 and Redis 7 locally:
 #   docker compose up -d
-# Para desligar:
+# Stop containers:
 #   docker compose down
 services:
   postgres:
@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: ticketpass
       POSTGRES_USER: ticketpass
-      POSTGRES_PASSWORD: ticketpass # apenas para ambiente local
+      POSTGRES_PASSWORD: ticketpass # local development only
     ports:
       - "5432:5432"
     volumes:

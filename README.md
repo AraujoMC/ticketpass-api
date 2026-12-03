@@ -1,78 +1,82 @@
 # 🎫 TicketPass API
 
-API REST para **emissão, gestão e validação de bilhetes digitais** (eventos e viagens),
-com tokens JWT assinados e QR Code, para reduzir fraudes e impedir a reutilização de bilhetes.
+REST API for **issuing, managing, and validating digital tickets** (events and trips) using signed JWT tokens and QR Codes to prevent fraud and ticket reuse.
 
-## Equipa
+## Team
 
-| Nome | Módulo principal |
+| Member | Primary Responsibility |
 |---|---|
-| Araújo | Eventos/Viagens e Relatórios |
-| Lesliana | Emissão de bilhetes, Token e QR Code |
-| Vassa | Validação, Redis e Histórico |
+| Araújo | Events / Trips and Reporting |
+| Lesliana | Ticket Issuance, JWT Token, and QR Code |
+| Vassa | Gate Validation, Redis, and Audit History |
 
-## Tecnologias
+## Tech Stack
 
-Java 21 · Spring Boot 3.2.5 · PostgreSQL 16 · Redis 7 · Flyway · Swagger/OpenAPI · JJWT · ZXing · JUnit 5
+Java 21 · Spring Boot 3.2.5 · PostgreSQL 16 · Redis 7 · Flyway · Swagger / OpenAPI · JJWT · ZXing · JUnit 5
 
-## Como correr (em desenvolvimento)
+## Getting Started (Local Development)
 
-1. Instalar JDK 21, Docker e Git
-2. (Opcional) Copiar `.env.example` para `.env` e ajustar `TICKETPASS_TOKEN_SECRET`
-3. Subir PostgreSQL e Redis:
+1. Install JDK 21, Docker, and Git.
+2. (Optional) Copy `.env.example` to `.env` and adjust `TICKETPASS_TOKEN_SECRET`.
+3. Start PostgreSQL and Redis:
    ```bash
    docker compose up -d
    ```
-4. Arrancar a API:
+4. Run the API:
    ```bash
    ./mvnw spring-boot:run
    ```
-5. Abrir o Swagger UI em `http://localhost:8080/swagger-ui.html`
+5. Open Swagger UI at `http://localhost:8080/swagger-ui.html`.
 
-## Correr os testes automatizados
+## Running Automated Tests
 
-Os testes usam H2 em modo PostgreSQL + Flyway, pelo que funcionam sem precisar do Docker ligado:
+Tests run against an in-memory H2 database in PostgreSQL compatibility mode with Flyway enabled, so no Docker daemon is required:
 
 ```bash
 ./mvnw test
 ```
 
-## Estrutura do repositório
+## Architecture & Project Structure
+
+The project follows a **Layered Architecture** (`config`, `controller`, `dto`, `exception`, `model`, `repository`, `service`) with Clean Code conventions throughout:
 
 ```text
 ticketpass-api/
-├─ docs/                             Documentação do projecto (Fases 0 a 3 + plano)
-│  ├─ 00-plano-de-trabalho.md
-│  ├─ 01-arquitectura-e-pacotes.md
-│  ├─ 02-modelo-de-dados.md
-│  └─ 03-api-e-fluxo-mvp.md
+├─ docs/                             Project documentation (Phases 0-6 plan, architecture, DB, API)
+│  ├─ 00-work-plan.md
+│  ├─ 01-architecture.md
+│  ├─ 02-data-model.md
+│  └─ 03-api-and-mvp-flow.md
 ├─ src/main/java/com/ticketpass/
-│  ├─ comum/                         Erros padronizados e exceções base
-│  ├─ evento/                        Eventos, viagens e tipos de bilhete
-│  ├─ bilhete/                       Emissão, cancelamento, JWT e QR Code
-│  ├─ validacao/                     Validação na porta e histórico
-│  └─ relatorio/                     Reservado para a Fase 5
+│  ├─ TicketpassApiApplication.java  Spring Boot entry point
+│  ├─ config/                        OpenAPI metadata and type-safe properties
+│  ├─ controller/                    REST endpoints (/api/events, /api/tickets, /api/validations)
+│  ├─ dto/                           Immutable Java 21 record DTOs with Bean Validation
+│  ├─ exception/                     Centralized @RestControllerAdvice and domain exceptions
+│  ├─ model/                         JPA entities and domain enums
+│  ├─ repository/                    Spring Data JPA repositories
+│  └─ service/                       Business logic, JWT tokens, QR Codes, gate validation, history
 ├─ src/main/resources/
-│  ├─ application.yml                Configuração da API
-│  └─ db/migration/                  Migrações Flyway (V1 a V3)
+│  ├─ application.yml                Application configuration
+│  └─ db/migration/                  Flyway SQL migrations (V1 to V3)
 ├─ docker-compose.yml                PostgreSQL 16 + Redis 7
-├─ .env.example                      Variáveis de ambiente de exemplo
-├─ CONTRIBUINDO.md                   Fluxo Git e regras de equipa
+├─ .env.example                      Sample environment variables
+├─ CONTRIBUTING.md                   Branching workflow and commit conventions
 └─ README.md
 ```
 
-## Estado do projecto
+## Project Status
 
-| Fase | Descrição | Estado |
+| Phase | Description | Status |
 |---|---|---|
-| 0 | Preparação (projecto, Docker, Flyway, Swagger, pacotes) | ✅ Concluída |
-| 1 | Base do sistema (eventos, bilhetes simples, histórico, erros) | ✅ Concluída |
-| 2 | Token JWT (HS256) e QR Code (ZXing PNG / Base64) | ✅ Concluída |
-| 3 | Validação completa (**MVP** ponta a ponta) | ✅ Concluída |
-| 4 | Redis (lock e cache de concorrência) | ⬜ Por fazer |
-| 5 | Relatórios e segurança | ⬜ Por fazer |
-| 6 | Fecho | ⬜ Por fazer |
+| 0 | Setup (Spring Boot, Docker, Flyway, Swagger, packages) | ✅ Done |
+| 1 | Core System (events, tickets, validation history, error handling) | ✅ Done |
+| 2 | JWT Token (HS256) and QR Code (ZXing PNG / Base64) | ✅ Done |
+| 3 | Full Gate Validation (**MVP** end-to-end) | ✅ Done |
+| 4 | Redis (distributed lock and used-ticket cache) | ⬜ Pending |
+| 5 | Reporting and Spring Security | ⬜ Pending |
+| 6 | Wrap-up (JaCoCo, Dockerfile, final review) | ⬜ Pending |
 
-## Documentação
+## Documentation
 
-Ver a pasta [`docs/`](docs/).
+See [`docs/`](docs/).

@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Parent oficial do Spring Boot 3.2.5 -->
+    <!-- Official Spring Boot 3.2.5 parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -16,7 +16,7 @@
     <artifactId>ticketpass-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>TicketPass API</name>
-    <description>API REST para emissão, gestão e validação de bilhetes digitais</description>
+    <description>REST API for issuing, managing, and validating digital tickets</description>
 
     <properties>
         <java.version>21</java.version>
@@ -26,58 +26,58 @@
     </properties>
 
     <dependencies>
-        <!-- API REST (Spring MVC + Jackson) -->
+        <!-- REST API (Spring MVC + Jackson) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Persistência com JPA / Hibernate -->
+        <!-- Persistence with JPA / Hibernate -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Validação de dados de entrada (@NotBlank, @NotNull, etc.) -->
+        <!-- Bean validation (@NotBlank, @NotNull, @Positive, etc.) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- Redis (preparado na Fase 0 para a Fase 4) -->
+        <!-- Redis support (prepared in Phase 0 for Phase 4) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
 
-        <!-- Driver do PostgreSQL -->
+        <!-- PostgreSQL JDBC driver -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Migrações versionadas da base de dados -->
+        <!-- Versioned database migrations -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
         </dependency>
 
-        <!-- Reduz código repetitivo (getters, builders, logs) -->
+        <!-- Reduces boilerplate in domain entities -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
 
-        <!-- Documentação interactiva Swagger / OpenAPI -->
+        <!-- Interactive Swagger / OpenAPI documentation -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
 
-        <!-- Geração e leitura de QR Code (ZXing) -->
+        <!-- QR Code generation and decoding (ZXing) -->
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>core</artifactId>
@@ -89,7 +89,7 @@
             <version>${zxing.version}</version>
         </dependency>
 
-        <!-- Assinatura e verificação de tokens JWT (JJWT) -->
+        <!-- JWT signing and verification (JJWT) -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
@@ -108,14 +108,14 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Testes unitários e de integração (JUnit 5, Mockito, MockMvc) -->
+        <!-- Unit and integration testing (JUnit 5, Mockito, MockMvc) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- Base de dados em memória para correr testes localmente sem Docker -->
+        <!-- In-memory database for running tests without Docker -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
