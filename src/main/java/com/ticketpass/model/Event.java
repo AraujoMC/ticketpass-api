@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,9 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Event {
+public class Event  implements Serializable{
+
+    private static  final long serialVersionUID  = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -75,4 +78,6 @@ public class Event {
     public boolean isEditable() {
         return status != EventStatus.CANCELLED && status != EventStatus.CLOSED;
     }
+
+
 }

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -20,6 +21,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -37,6 +39,9 @@ class TicketServiceTest {
     @Mock
     private EventService eventService;
 
+    @Mock
+    private StringRedisTemplate redisTemplate;
+
     private TicketService ticketService;
 
     @BeforeEach
@@ -48,7 +53,7 @@ class TicketServiceTest {
         TokenService tokenService = new TokenService(properties);
         QrCodeService qrCodeService = new QrCodeService();
         ticketService = new TicketService(
-                ticketRepository, ticketTypeRepository, eventService, tokenService, qrCodeService
+                ticketRepository, ticketTypeRepository, eventService, tokenService, qrCodeService, redisTemplate
         );
     }
 
@@ -119,6 +124,8 @@ class TicketServiceTest {
         assertEquals(TicketStatus.CANCELLED, cancelled.status());
 
         assertThrows(BusinessRuleException.class, () -> ticketService.cancel(5L));
+
+        verify(redisTemplate).delete("ticket:used:" + ticket.getUniqueCode());
     }
 
     private Event buildEvent(Long id, EventStatus status) {

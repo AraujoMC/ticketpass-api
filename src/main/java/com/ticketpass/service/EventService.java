@@ -13,10 +13,14 @@ import com.ticketpass.model.EventType;
 import com.ticketpass.model.TicketType;
 import com.ticketpass.repository.EventRepository;
 import com.ticketpass.repository.TicketTypeRepository;
+
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,7 +29,7 @@ import java.util.List;
  * Handles business rules for events, trips, ticket tiers, and validation windows.
  */
 @Service
-public class EventService {
+public class EventService  {
 
     private final EventRepository eventRepository;
     private final TicketTypeRepository ticketTypeRepository;
@@ -67,6 +71,7 @@ public class EventService {
     }
 
     // Updates an editable event while preserving capacity above already allocated ticket tiers
+    @CacheEvict(value = "events", key = "#id")
     @Transactional
     public EventResponse update(Long id, EventRequest request) {
         Event event = getOrThrow(id);
@@ -87,6 +92,7 @@ public class EventService {
     }
 
     // Cancels an active event
+    @CacheEvict (value = "events", key = "#id")
     @Transactional
     public EventResponse cancel(Long id) {
         Event event = getOrThrow(id);
@@ -133,6 +139,7 @@ public class EventService {
     }
 
     // Shared helper used by TicketService and ValidationService
+    @Cacheable (value = "events", key = "#id")
     @Transactional(readOnly = true)
     public Event getOrThrow(Long id) {
         return eventRepository.findById(id)

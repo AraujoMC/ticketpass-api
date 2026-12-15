@@ -11,5 +11,6 @@ public enum ValidationResult {
     ALREADY_USED,
     CANCELLED,
     EVENT_INACTIVE,
-    OUTSIDE_WINDOW
+    OUTSIDE_WINDOW,
+    VALIDATION_IN_PROGRESS
 }

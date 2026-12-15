@@ -13,6 +13,7 @@ import com.ticketpass.repository.TicketRepository;
 import com.ticketpass.repository.TicketTypeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 import java.util.UUID;
 
@@ -27,19 +28,22 @@ public class TicketService {
     private final EventService eventService;
     private final TokenService tokenService;
     private final QrCodeService qrCodeService;
+    private final StringRedisTemplate redisTemplate;
 
     public TicketService(
             TicketRepository ticketRepository,
             TicketTypeRepository ticketTypeRepository,
             EventService eventService,
             TokenService tokenService,
-            QrCodeService qrCodeService
+            QrCodeService qrCodeService,
+            StringRedisTemplate redisTemplate
     ) {
         this.ticketRepository = ticketRepository;
         this.ticketTypeRepository = ticketTypeRepository;
         this.eventService = eventService;
         this.tokenService = tokenService;
         this.qrCodeService = qrCodeService;
+        this.redisTemplate = redisTemplate;
     }
 
     // Issues a ticket after verifying active event, open capacity, tier ownership, and stock
@@ -125,6 +129,7 @@ public class TicketService {
         }
 
         Ticket saved = ticketRepository.save(ticket);
+        redisTemplate.delete("ticket:used:" + saved.getUniqueCode());
         return TicketResponse.from(saved, null);
     }
 
