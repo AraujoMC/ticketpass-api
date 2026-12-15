@@ -2,7 +2,7 @@
 
 Each task indicates its **owner**: 🅰️ Araújo, 🅻 Lesliana, 🆅 Vassa, 👥 Everyone.
 
-> **Current repository status:** **Phases 0, 1, 2, and 3 (MVP) are complete and tested.** **Phases 4, 5, and 6** are documented below as upcoming milestones.
+> **Current repository status:** **Phases 0, 1, 2, 3 (MVP), and 4 (Redis & Concurrency) are complete and tested.** **Phases 5 and 6** are documented below as upcoming milestones.
 
 ---
 
@@ -85,7 +85,7 @@ By completing **Phase 3**, the API provides a complete end-to-end digital ticket
 
 ---
 
-## Phase 4: Redis & Concurrency ⬜ (🆅, supported by 🅻 & 🅰️)
+## Phase 4: Redis & Concurrency ✅ (🆅, supported by 🅻 & 🅰️)
 
 1. Configure `StringRedisTemplate`.
 2. Per-ticket distributed lock: `SET ticket:lock:{jti} 1 NX EX 10` before validating, released in `finally` (`VALIDATION_IN_PROGRESS` on contention).

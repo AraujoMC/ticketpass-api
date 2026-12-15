@@ -73,7 +73,7 @@ ticketpass-api/
 | 1 | Core System (events, tickets, validation history, error handling) | ✅ Done |
 | 2 | JWT Token (HS256) and QR Code (ZXing PNG / Base64) | ✅ Done |
 | 3 | Full Gate Validation (**MVP** end-to-end) | ✅ Done |
-| 4 | Redis (distributed lock and used-ticket cache) | ⬜ Pending |
+| 4 | Redis (distributed lock and used-ticket cache) | ✅ Complete |
 | 5 | Reporting and Spring Security | ⬜ Pending |
 | 6 | Wrap-up (JaCoCo, Dockerfile, final review) | ⬜ Pending |
 
